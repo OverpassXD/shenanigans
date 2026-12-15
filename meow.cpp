@@ -4,16 +4,21 @@ using namespace std;
 int main(){
     int e; // for the switch
     const double pi = acos(-1.0); // trigonometry type shi
-    cout << "Welcome to this all purpose thingy" << endl;
+    cout << "________________________" << endl;
+    cout << "Welcome to this toolbox!" << endl;
     cout << "Please select an option from below:" << endl;
     cout << "1. Calculator" << endl;
     cout << "2. Scientific Calculator" << endl;
     cout << "3. Verifier" << endl;
+    cout << "4. Stuff with words" << endl;
+    cout << "5. Exit" << endl;
+    cout << "________________________" << endl;
     cin >> e; // again, for the switch
 
     switch(e) {
         case 1: {
             int r; // nested switch inside the calculator
+            cout << "________________________" << endl;
             cout << "Which operation would you like to do?" << endl;
             cout << "1. Addition" << endl;
             cout << "2. Subtraction" << endl;
@@ -21,6 +26,7 @@ int main(){
             cout << "4. Division" << endl;
             cout << "5. Modulo" << endl;
             cout << "6. Exit" << endl;
+            cout << "________________________" << endl;
             cin >> r;
             
             switch(r) {
@@ -80,6 +86,7 @@ int main(){
                 }
         case 2: {
             int q; // nested switch inside the scientific calculator
+            cout << "________________________" << endl;
             cout << "Which operation would you like to do?" << endl;
             cout << "1. Square root" << endl;
             cout << "2. Power" << endl;
@@ -90,6 +97,8 @@ int main(){
             cout << "7. Cotangent" << endl;
             cout << "8. Factorial" << endl;
             cout << "9. 100 digits of pi" << endl;
+            cout << "10. Exit" << endl;
+            cout << "________________________" << endl;
             cin >> q;
 
             switch(q) {
@@ -181,14 +190,27 @@ int main(){
                         cout << "3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679" << endl;                       
                         break;
                         }
+                case 10: {
+                            cout << "Goodbye mate!" << endl;
+                            return 0;
+                            break;
+                         }
+                default: {
+                    cout << "You have choosen an invalid operation" << endl;
+                    return 0;
+                         }
                     }  
+                
                 break;
                 }   
         case 3: {
+                    cout << "________________________" << endl;
                     cout << "What would you like to verify?" << endl;
                     cout << "1. Parity of a number" << endl;
                     cout << "2. If an number is prime" << endl;
                     cout << "3. If an number is an palindrome" << endl;
+                    cout << "4. Exit" << endl;
+                    cout << "________________________" << endl;
                     int ugh;
                     cin >> ugh;
 
@@ -247,7 +269,85 @@ int main(){
                                 cout << "Not a palindrome" << endl;
                                 break;
                                 }
+                        case 4: {
+                                    cout << "Goodbye mate!" << endl;
+                                    return 0;
+                                    break;
                                 }
+                        default: {
+                                cout << "You have selected an invalid operation" << endl;
+                                 }
+                                break;
+                                }
+                                break;
+                }             
+            case 4: {
+                        int j;
+                        cout << "________________________" << endl;
+                        cout << "What would you like to do?" << endl;
+                        cout << "1. Reverse an string/sentence" << endl;
+                        cout << "2. Letter counter" << endl;
+                        cout << "3. Consonant/vowel counter" << endl;
+                        cout << "4. Exit" << endl;
+                        cout << "________________________" << endl;
+                        cin >> j;
+
+                        switch(j) {
+                                case 1: {
+                                            string a;
+                                            cout << "Please enter an string/sentence" << endl;
+                                            getline(cin >> ws, a);
+                                            string b = a;
+                                            reverse(b.begin(), b.end());
+                                            cout << a << " reversed is: " << b;
+                                            break;
+                                        }
+                                case 2: {
+                                            string whatever;
+                                            cout << "Please enter an string/sentence" << endl;
+                                            int letters = 0;
+                                            getline(cin >> ws, whatever);
+                                            for (char blahaj:whatever) {
+                                                blahaj = static_cast<char>(tolower(static_cast<unsigned char>(blahaj)));
+                                                if(blahaj >='a' && blahaj <= 'z') {
+                                                                                letters++;                            
+                                                                                  }
+                                                                       }
+                                                                    cout << "Number of letters: " << letters;
+                                                                    break;
+                                        }
+                                case 3: {
+                                            string n;
+                                            cout << "Please enter an string/sentence:" << endl;
+                                            int nrvowels = 0;
+                                            int nrconsonants = 0;
+                                            getline(cin >> ws,n);
+                                            for (char letter : n){
+                                            letter = static_cast<char>(tolower(static_cast<unsigned char>(letter)));
+                                            if (letter >= 'a' && letter <= 'z') {
+                                                if (letter=='a' || letter=='e' || letter=='i' || letter=='o' || letter=='u'){
+                                                nrvowels++;
+                                             } else {
+                                                nrconsonants++;
+                                                }
+                                                            }
+                                            }
+                                            cout << "consonants:" << nrconsonants << endl;
+                                            cout << "vowels: " << nrvowels << endl;
+                                            break;
+                                        }
+                                case 4: {
+                                            cout << "Goodbye mate!" << endl;
+                                            return 0;
+                                            break;
+                                        }
+                                default: {
+                                            cout << "You have selected an invalid operation" << endl;
+                                            break;
+                                         }
+                                         break;
+                                  }
+                    
                 }        
     }
 }
